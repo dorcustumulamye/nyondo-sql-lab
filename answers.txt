@@ -9,3 +9,25 @@ Why parameterised queries prevent SQL injection:
 Parameterised queries separate SQL code from user data. When I use ? placeholders, the database knows exactly where the data ends and the SQL begins. The user input is treated as pure data, not executable code. Even if an attacker types ' OR 1=1--, the database sees it as a literal string to search for, not as SQL commands. With f-strings, I'm literally writing the user input into the SQL string before the database sees it. The difference is timing: f-strings combine code and data BEFORE sending to database; parameterised queries send them SEPARATELY so the database never confuses data for code.
 
 Test outputs all return [] or None - attacks defeated!
+
+========================================
+TASK 5: Input Validation Added
+========================================
+
+Validation Rules Implemented:
+- name: string, min 2 chars, no < > or ; characters
+- price: positive number (for future use)
+- username: string, no spaces, not empty
+- password: string, min 6 chars
+
+Test Results:
+1. search_product_safe('cement') -> works normally (returns product)
+2. search_product_safe('') -> rejected (too short)
+3. search_product_safe('<script>') -> rejected (invalid chars)
+4. login_safe('admin', 'admin123') -> works (returns user)
+5. login_safe('admin', 'ab') -> rejected (password too short)
+6. login_safe('ad min', 'pass123') -> rejected (space in username)
+
+Both layers of defense:
+1. Input validation - blocks malformed input before database
+2. Parameterised queries - prevents SQL injection even if validation fails
