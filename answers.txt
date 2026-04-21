@@ -1,2 +1,11 @@
 Dorcus Tumulamye
 21/04/2026
+========================================
+TASK 4: Parameterised Queries
+========================================
+
+Why parameterised queries prevent SQL injection:
+
+Parameterised queries separate SQL code from user data. When I use ? placeholders, the database knows exactly where the data ends and the SQL begins. The user input is treated as pure data, not executable code. Even if an attacker types ' OR 1=1--, the database sees it as a literal string to search for, not as SQL commands. With f-strings, I'm literally writing the user input into the SQL string before the database sees it. The difference is timing: f-strings combine code and data BEFORE sending to database; parameterised queries send them SEPARATELY so the database never confuses data for code.
+
+Test outputs all return [] or None - attacks defeated!
