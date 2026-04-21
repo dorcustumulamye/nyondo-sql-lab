@@ -39,3 +39,4 @@ print("=" * 50)
 search_product("' UNION SELECT id, username, password, role FROM users--")
 
 conn.close()
+
