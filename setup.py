@@ -1,4 +1,3 @@
-# setup.py
 import sqlite3
 
 def create_database():
@@ -14,6 +13,9 @@ def create_database():
     )
     ''')
     
+    # Clear existing products
+    conn.execute('DELETE FROM products')
+    
     # Insert products
     products = [
         ('Cement (bag)', 'Portland cement 50kg bag', 35000),
@@ -28,14 +30,53 @@ def create_database():
         products
     )
     
+    # Create users table
+    conn.execute('''
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL,
+        password TEXT NOT NULL,
+        role TEXT DEFAULT 'attendant'
+    )
+    ''')
+    
+    # Clear existing users
+    conn.execute('DELETE FROM users')
+    
+    # Insert users
+    users = [
+        ('admin', 'admin123', 'admin'),
+        ('fatuma', 'pass456', 'attendant'),
+        ('wasswa', 'pass789', 'manager'),
+    ]
+    
+    conn.executemany(
+        'INSERT INTO users (username, password, role) VALUES (?, ?, ?)',
+        users
+    )
+    
     conn.commit()
     
-    # Verify
+    # Verify products
+    print("=" * 50)
+    print("PRODUCTS TABLE")
+    print("=" * 50)
     rows = conn.execute('SELECT * FROM products').fetchall()
     for r in rows:
-        print(r)
+        print(f"id={r[0]}, name={r[1]}, desc={r[2]}, price={r[3]}")
+    
+    # Verify users
+    print("\n" + "=" * 50)
+    print("USERS TABLE")
+    print("=" * 50)
+    rows = conn.execute('SELECT * FROM users').fetchall()
+    for r in rows:
+        print(f"id={r[0]}, username={r[1]}, password={r[2]}, role={r[3]}")
     
     conn.close()
+    print("\n" + "=" * 50)
+    print("Database setup complete!")
+    print("=" * 50)
 
 if __name__ == '__main__':
     create_database()
